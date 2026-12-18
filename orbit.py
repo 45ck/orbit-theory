@@ -43,6 +43,22 @@ def minimal_teams(abilities, needed=frozenset({"read", "write"})):
     return tuple(found)
 
 
+def disputed_pairs(worlds, losses=LOSSES):
+    candidates = sorted(set(worlds))
+    assess(candidates, losses)
+    return frozenset((a, b) for a, b in combinations(candidates, 2)
+                     if fulfils(a, losses) != fulfils(b, losses))
+
+
+def minimal_checks(worlds, probes, losses=LOSSES):
+    pairs = disputed_pairs(worlds, losses)
+    distinguishes = {
+        name: {pair for pair in pairs if observe(pair[0]) != observe(pair[1])}
+        for name, observe in probes.items()
+    }
+    return minimal_teams(distinguishes, pairs)
+
+
 def repair(world: World, abilities, team, *, succeeds: bool):
     if not {"read", "write"} <= set().union(*(abilities[name] for name in team)):
         raise PermissionError("A reader and a writer must be available")
@@ -73,6 +89,13 @@ def demo():
     world = ("A", "A")
     prior = {s for s in WORLDS if catalogue(s) == catalogue(world)}
     print("Both entries open.", assess(prior))
+    a, b = min(disputed_pairs(prior))
+    print("Same catalogue, opposite answers:", "".join(a), "and", "".join(b))
+    probes = {"catalogue": catalogue,
+              "lose A": lambda s: survives(s, frozenset({"A"})),
+              "lose B": lambda s: survives(s, frozenset({"B"}))}
+    checks, = minimal_checks(prior, probes)
+    print("Checks that settle every initial case:", " + ".join(sorted(checks)))
     known = {world}
     print("Trace both entries to A.", assess(known))
     abilities = {"Ada": {"read"}, "Bo": {"write"}, "Cy": {"observe"}}
@@ -82,6 +105,8 @@ def demo():
     possible = {repair(s, abilities, team, succeeds=ok)
                 for s in known for ok in (False, True)}
     print("Copy attempted. Outcome unseen.", assess(possible))
+    checks, = minimal_checks(possible, probes)
+    print("What distinguishes the two possible write outcomes:", " + ".join(sorted(checks)))
     trials = [Trial(1, "Cy", loss, survives(actual, loss))
               for loss in sorted(LOSSES, key=sorted)]
     for trial in trials:

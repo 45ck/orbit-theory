@@ -1,7 +1,9 @@
 import unittest
+from itertools import combinations
 
 from orbit import (DISKS, LOSSES, WORLDS, Trial, assess, catalogue, compatible,
-                   fulfils, minimal_teams, repair, survives)
+                   disputed_pairs, fulfils, minimal_checks, minimal_teams, repair,
+                   survives)
 
 
 class Library(unittest.TestCase):
@@ -19,6 +21,40 @@ class Library(unittest.TestCase):
         self.assertEqual(assess(WORLDS), "UNKNOWN")
         self.assertEqual(assess({self.aa}), "FAIL")
         self.assertEqual(assess({self.ab}), "PASS")
+
+    def test_disagreement_is_about_the_purpose(self):
+        self.assertEqual(len(disputed_pairs(WORLDS)), 4)
+        self.assertIn((self.aa, self.ab), disputed_pairs(WORLDS))
+        self.assertEqual(minimal_checks(WORLDS, {"catalogue": catalogue}), ())
+        self.assertEqual(minimal_checks({self.ab, ("B", "A")}, {}), (frozenset(),))
+        self.assertEqual(minimal_checks(WORLDS, {}, LOSSES | {frozenset(DISKS)}),
+                         (frozenset(),))
+        with self.assertRaises(ValueError):
+            minimal_checks([], {})
+        with self.assertRaises(ValueError):
+            minimal_checks(WORLDS, {}, set())
+
+    def test_all_minimal_alternatives_survive(self):
+        probes = {"first": lambda s: s[0], "second": lambda s: s[1],
+                  "same disk": lambda s: s[0] == s[1], "catalogue": catalogue}
+        self.assertEqual(minimal_checks(WORLDS, probes),
+                         ({"same disk"}, {"first", "second"}))
+
+    def test_loss_checks_against_direct_observation_groups(self):
+        probes = {disk: (lambda s, d=disk: d in s) for disk in DISKS}
+        for size in range(1, 5):
+            for worlds in combinations(sorted(WORLDS), size):
+                sufficient = []
+                for count in range(3):
+                    for chosen in combinations(DISKS, count):
+                        groups = {}
+                        for a, b in worlds:
+                            signature = tuple(d in (a, b) for d in chosen)
+                            groups.setdefault(signature, set()).add(a != b)
+                        if all(len(labels) == 1 for labels in groups.values()):
+                            sufficient.append(frozenset(chosen))
+                expected = {s for s in sufficient if not any(t < s for t in sufficient)}
+                self.assertEqual(set(minimal_checks(worlds, probes)), expected)
 
     def test_no_world_or_no_purpose(self):
         with self.assertRaises(ValueError):

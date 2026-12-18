@@ -1,6 +1,6 @@
 # ORBIT Theory
 
-**Organisation · Reachability · Being · Intent · Telos**
+**Organisation Â· Reachability Â· Being Â· Intent Â· Telos**
 
 *How can a group pursue a purpose when it has yet to discover the work, the people or even the distinctions that matter?*
 
@@ -10,7 +10,7 @@ One possible library has two copies. Another has two names for one copy. Both pa
 
 ORBIT is an open proposal about agency and collective intelligence. Its starting point is the relationship between **intent, being and telos** (IBT). Reachability asks which transformations are possible. Organisation asks how the agents capable of those transformations find one another and change how they work. The five terms form a vocabulary. There is no prescribed sequence of stages.
 
-[Read the theory](THEORY.md) · [Run the example](#try-the-two-libraries) · [Apply it to a group](PRACTICE.md) · [Challenge it](#what-would-change-our-minds)
+[Read the theory](THEORY.md) Â· [Run the example](#try-the-two-libraries) Â· [Apply it to a group](PRACTICE.md) Â· [Challenge it](#what-would-change-our-minds)
 
 ## Where are we up to?
 
@@ -38,6 +38,16 @@ python -m unittest -v
 ```
 
 [The model](orbit.py) constructs both possible worlds. The same public observation gives **UNKNOWN**. An examination of the failed case gives **FAIL**. A successful repair changes that world. Until an independent recovery trial, the earlier evidence cannot certify the new state. The last trial gives **PASS** for the two registered losses only.
+
+### Which observation would settle it?
+
+Initially the catalogue is compatible with AA, AB, BA and BB. A successful recovery without A leaves BB possible. A successful recovery without B leaves AA possible. To guarantee an answer in advance using only those trials, the group needs both. A single failed recovery already rules out the purpose.
+
+After tracing AA and attempting the specific repair, the only possibilities in this model are AA and AB. Losing A distinguishes them. Losing B tells us nothing new. The demonstration still runs both required recovery trials. A useful diagnostic and the evidence a patron asked for can differ.
+
+The program finds every pair of worlds that disagree about the purpose. A check covers a pair if its readings differ between the two worlds. The same small search that finds teams covering the required abilities now finds sets of checks covering all disputed pairs. Each returned set is sufficient and loses that property if any member is removed. It need not be the cheapest. No solution means some pair remains indistinguishable. A solution containing zero checks means the answer is already settled.
+
+This argument assumes deterministic, accurate readings on an unchanged state. Each simulated loss starts from a fresh copy. The search enumerates subsets and is intended for small examples.
 
 [The tests](test_orbit.py) check all four placements, alternative teams, failed attempts, missing evidence, changed scope and the difference between a true result and a justified belief. They exercise a small example. General claims about intelligence, efficiency or human behaviour remain open.
 
