@@ -1,6 +1,6 @@
 # ORBIT Theory
 
-**Organisation Â· Reachability Â· Being Â· Intent Â· Telos**
+**Organisation · Reachability · Being · Intent · Telos**
 
 *How can a group pursue a purpose when it has yet to discover the work, the people or even the distinctions that matter?*
 
@@ -10,7 +10,7 @@ One possible library has two copies. Another has two names for one copy. Both pa
 
 ORBIT is an open proposal about agency and collective intelligence. Its starting point is the relationship between **intent, being and telos** (IBT). Reachability asks which transformations are possible. Organisation asks how the agents capable of those transformations find one another and change how they work. The five terms form a vocabulary. There is no prescribed sequence of stages.
 
-[Read the theory](THEORY.md) Â· [Run the example](#try-the-two-libraries) Â· [Apply it to a group](PRACTICE.md) Â· [Challenge it](#what-would-change-our-minds)
+[Read the theory](THEORY.md) · [Run the example](#try-the-two-libraries) · [Apply it to a group](PRACTICE.md) · [Challenge it](#what-would-change-our-minds)
 
 ## Where are we up to?
 
